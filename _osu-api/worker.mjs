@@ -33,10 +33,20 @@ async function cached(key, ttl, load) {
 async function fetchJson(path, options) {
   const response = await fetch(new URL(path, OSU), {
     ...options,
+    headers: {
+      ...options.headers,
+      "User-Agent": "osu-beatmap-finder/1.0 (+https://sazgr.github.io/osu/)",
+    },
     signal: AbortSignal.timeout(8000),
     redirect: "manual",
   });
-  if (!response.ok) throw new UpstreamError(response.status);
+  if (!response.ok) {
+    const error = new UpstreamError(response.status);
+    if (response.status === 429) {
+      error.retryAfter = response.headers.get("retry-after");
+    }
+    throw error;
+  }
   return response.json();
 }
 
@@ -253,7 +263,10 @@ export default {
       await accessToken(env);
       return reply(await recommendations(rank, mode, { required, excluded }, env));
     } catch (error) {
-      if (error.status === 429) return reply({ error: "osu! is busy. Try again in a minute." }, 429);
+      if (error.status === 429) {
+        if (error.retryAfter) headers["Retry-After"] = error.retryAfter;
+        return reply({ error: "osu! is busy. Try again in a minute." }, 429);
+      }
       return reply({ error: "Could not load data from osu!. Try again in a moment." }, 502);
     }
   },
