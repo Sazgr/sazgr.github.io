@@ -1,0 +1,7 @@
+.dev.vars*
+.env*
+.vercel/
+.wrangler/
+node_modules/
+README.md
+wrangler.jsonc

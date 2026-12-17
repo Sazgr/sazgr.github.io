@@ -1,6 +1,6 @@
 # osu! Beatmap Finder backend
 
-GitHub Pages serves the frontend at `/osu/`. Visitors enter a rank to search osu!standard without signing in. The Worker uses server-side client credentials to access [osu! API v2](https://osu.ppy.sh/docs/index.html#client-credentials-grant).
+GitHub Pages serves the frontend at `/osu/`. Visitors enter a rank to search osu!standard without signing in. The API uses server-side client credentials to access [osu! API v2](https://osu.ppy.sh/docs/index.html#client-credentials-grant). The same handler runs in Wrangler locally and as a Vercel Node.js function in production.
 
 ## Local development
 
@@ -11,9 +11,10 @@ GitHub Pages serves the frontend at `/osu/`. Visitors enter a rank to search osu
 
 ## Production
 
-1. From `_osu-api`, run `npx wrangler deploy` to create the Worker.
-2. Set both credentials with `npx wrangler secret put OSU_CLIENT_ID` and `npx wrangler secret put OSU_CLIENT_SECRET`.
-3. Set the `osu-api` meta tag's `content` in `osu/index.html` to the deployed Worker's origin, then publish the site through GitHub Pages. If your site's production origin differs from `https://sazgr.github.io`, update `ALLOWED_ORIGINS` in `wrangler.jsonc`.
+1. Link `_osu-api` to the Vercel API project using `npx vercel link`.
+2. Set `OSU_CLIENT_ID` and `OSU_CLIENT_SECRET` as Production Secrets in the Vercel project. Keep the local `.dev.vars` file out of deploy uploads and Git.
+3. From `_osu-api`, run `npx vercel deploy --prod`. The public API route is `/recommendations`.
+4. Set the `osu-api` meta tag's `content` in `osu/index.html` to the production API origin, then publish through GitHub Pages. If the site origin changes, set `ALLOWED_ORIGINS` in Vercel to the new origin.
 
 ## Rank coverage
 

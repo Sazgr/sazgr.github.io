@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/recommendations", "destination": "/api/recommendations" }
+  ],
+  "functions": {
+    "api/recommendations.mjs": { "maxDuration": 45 }
+  }
+}
