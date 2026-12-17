@@ -1,0 +1,8 @@
+{
+  "name": "osu-beatmap-finder",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-16",
+  "vars": {
+    "ALLOWED_ORIGINS": "https://sazgr.github.io,http://localhost:8000,http://127.0.0.1:8000"
+  }
+}

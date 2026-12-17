@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="osu-api" content="https://osu-beatmap-finder.osu-api.workers.dev">
+  <title>osu! Beatmap Finder | Kyle Zhang</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Site"><a href="../">← Kyle Zhang</a></nav>
+    <header>
+      <h1>osu! Beatmap Finder</h1>
+      <p>Discover osu!standard beatmaps through the top plays of players near your rank.</p>
+    </header>
+
+    <form id="finder">
+      <div class="field">
+        <label for="rank">Target global rank</label>
+        <input id="rank" name="rank" type="text" inputmode="numeric" pattern="[0-9]+"
+          value="250000" required aria-describedby="rank-help">
+      </div>
+      <div class="mod-filters">
+        <fieldset>
+          <legend>Require all selected mods</legend>
+          <div class="mod-options">
+            <label><input type="checkbox" name="mod" value="HD"> Hidden</label>
+            <label><input type="checkbox" name="mod" value="HR"> Hard Rock</label>
+            <label><input type="checkbox" name="mod" value="DT"> Double Time / Nightcore</label>
+            <label><input type="checkbox" name="mod" value="FL"> Flashlight</label>
+            <label><input type="checkbox" name="mod" value="EZ"> Easy</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Exclude any selected mod</legend>
+          <div class="mod-options">
+            <label><input type="checkbox" name="exclude" value="HD"> Hidden</label>
+            <label><input type="checkbox" name="exclude" value="HR"> Hard Rock</label>
+            <label><input type="checkbox" name="exclude" value="DT"> Double Time / Nightcore</label>
+            <label><input type="checkbox" name="exclude" value="FL"> Flashlight</label>
+            <label><input type="checkbox" name="exclude" value="EZ"> Easy</label>
+          </div>
+        </fieldset>
+      </div>
+      <button type="submit">Find beatmaps <span aria-hidden="true">↗</span></button>
+      <p id="rank-help">Each search combines the top five plays of up to 20 nearby players. Searches below the top 10,000 use players with recent passes.</p>
+    </form>
+
+    <p id="status" class="status" role="status"></p>
+    <section id="results" aria-labelledby="results-title" hidden>
+      <h2 id="results-title">Recommended beatmaps</h2>
+      <ul id="maps"></ul>
+    </section>
+    <noscript><p>Enable JavaScript to search for beatmaps.</p></noscript>
+  </main>
+</body>
+</html>
